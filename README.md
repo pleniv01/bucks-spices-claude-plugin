@@ -22,12 +22,15 @@ Claude connects to Buck's public MCP endpoint at **https://answers.bucksspices.c
 
 | Tool | Information sent |
 | --- | --- |
-| `search_products` | Your search query, optional category, stock-only preference and result limit. |
+| `search_products` | Your search query, optional category, active label text, longtail tag, stock-only preference and result limit. |
 | `get_product` | A product ID or product handle. |
 | `find_substitutes` | The ingredient name and any optional cooking context Claude includes. |
 | `build_cart_link` | Selected variant IDs and quantities. |
 | `get_starter_kit` | The cuisine and optional region. |
 | `find_published_recipe` | Dish name and optional chef or restaurant. |
+| `list_question_topics` | No personal inputs; returns approved public topic counts. |
+| `explore_questions` | Optional public question ID, topic, ordering and result limit. |
+| `discover_products` | Discovery kind, optional active label text and result limit. |
 | `search_guides` | Your guide search query and result limit. |
 
 MCP initialization also sends client identification and protocol information. The plugin does not require your name, email, delivery address, payment information or full conversation. Avoid including personal details in queries or cooking context. Guide searches forward the search query to the Buck's Shopify storefront; catalog reads retrieve product data from Shopify, and guide results may also include public Spice Barista Corner Q&As. These tools do not call the Barista's language model.
@@ -45,3 +48,7 @@ For product questions and plugin support, email [bucksspices@gmail.com](mailto:b
 ## License
 
 This plugin is distributed under the [MIT License](LICENSE).
+
+## Live discovery (runtime 1.5)
+
+Product results include current active retail labels. Search can filter by label or the exact longtail tag. `list_question_topics`, `explore_questions`, and `discover_products` expose approved Q&A categories, contextual collection/question paths, and random culinary discoveries. Administrative records and unpublished suggestions remain private. Refresh the client's tool list after upgrading; future catalog, approved-answer and label changes are read from the shared service automatically.

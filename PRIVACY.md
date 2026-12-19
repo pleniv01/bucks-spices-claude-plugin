@@ -1,6 +1,6 @@
 # Buck's Spices MCP privacy notice
 
-Effective October 18, 2026.
+Updated December 19, 2026.
 
 Buck's Spices, operated by Culex Inc., provides the public MCP service at https://answers.bucksspices.com/mcp. This notice explains how the service handles information when you use the Buck's Spices connector or Claude plugin. It supplements the [Buck's store privacy policy](https://bucksspices.com/policies/privacy-policy), which applies when you visit the store or use its checkout.
 
@@ -10,12 +10,15 @@ When Claude calls a tool, it sends the inputs needed for that tool:
 
 | Tool | Inputs |
 | --- | --- |
-| `search_products` | Search query, optional category, stock preference and result limit. |
+| `search_products` | Search query, optional category, active label text, longtail tag, stock preference and result limit. |
 | `get_product` | Product ID or product handle. |
 | `find_substitutes` | Ingredient name and optional cooking context. |
 | `build_cart_link` | Selected product variant IDs and quantities. |
 | `get_starter_kit` | Cuisine and optional region. |
 | `find_published_recipe` | Dish name and optional chef or restaurant. |
+| `list_question_topics` | No personal inputs; returns approved public topic counts. |
+| `explore_questions` | Optional public question ID, topic, ordering and result limit. |
+| `discover_products` | Discovery kind, optional active label text and result limit. |
 | `search_guides` | Search query and result limit. |
 
 The connection also supplies MCP client and protocol information, HTTP connection metadata and the connecting IP address. For a remote Claude connector, the connecting address may belong to Anthropic's infrastructure rather than your device.
